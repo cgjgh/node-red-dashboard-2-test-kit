@@ -6,7 +6,7 @@ Adopt `@cgjgh/node-red-dashboard-2-test-kit` in any `@cgjgh/node-red-dashboard-2
 
 ```bash
 # Fast tier (recommended for all repos): server, bundle, Vitest, Vue SFC testing, workbench
-npm install -D github:cgjgh/node-red-dashboard-2-test-kit#main vitest@^2.1.8 @vue/test-utils happy-dom
+npm install -D git+https://github.com/cgjgh/node-red-dashboard-2-test-kit.git#main vitest@^2.1.8 @vue/test-utils happy-dom
 
 # Optional E2E tier: live Node-RED + Playwright
 npm install -D @playwright/test node-red @flowfuse/node-red-dashboard

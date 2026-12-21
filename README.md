@@ -26,8 +26,8 @@ flowchart TB
 ## Quick Install
 
 ```bash
-# From GitHub
-npm install -D github:cgjgh/node-red-dashboard-2-test-kit#main
+# From GitHub (HTTPS avoids SSH errors in CI)
+npm install -D git+https://github.com/cgjgh/node-red-dashboard-2-test-kit.git#main
 
 # Or local sibling folder
 npm install -D file:../node-red-dashboard-2-test-kit
