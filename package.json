@@ -1,0 +1,59 @@
+{
+  "name": "@cgjgh/node-red-dashboard-2-test-kit",
+  "version": "0.1.0",
+  "description": "Reusable server harness, bundle verifier, Vitest Vue helper, 5-theme Vite workbench, and Playwright/Node-RED E2E runner for FlowFuse Dashboard 2.0 third-party widgets",
+  "license": "Apache-2.0",
+  "author": "cgjgh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cgjgh/node-red-dashboard-2-test-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cgjgh/node-red-dashboard-2-test-kit/issues"
+  },
+  "homepage": "https://github.com/cgjgh/node-red-dashboard-2-test-kit#readme",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./server": "./src/server.js",
+    "./bundle": "./src/bundle.js",
+    "./vue": "./src/vue.js",
+    "./runner": "./src/runner/index.js",
+    "./playwright": "./src/playwright.js"
+  },
+  "bin": {
+    "d2-workbench": "./bin/d2-workbench.js",
+    "d2-dev": "./bin/d2-dev.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.spec.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@flowfuse/node-red-dashboard": ">=1.0.0",
+    "@playwright/test": ">=1.40.0",
+    "@vitejs/plugin-vue": ">=4.0.0",
+    "@vue/test-utils": ">=2.4.0",
+    "happy-dom": ">=13.0.0",
+    "node-red": ">=3.0.0",
+    "vite": ">=4.0.0",
+    "vitest": ">=1.0.0",
+    "vue": ">=3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@flowfuse/node-red-dashboard": { "optional": true },
+    "@playwright/test": { "optional": true },
+    "@vitejs/plugin-vue": { "optional": true },
+    "@vue/test-utils": { "optional": true },
+    "happy-dom": { "optional": true },
+    "node-red": { "optional": true },
+    "vite": { "optional": true },
+    "vitest": { "optional": true },
+    "vue": { "optional": true }
+  }
+}
