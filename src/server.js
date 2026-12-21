@@ -42,6 +42,7 @@ function createWidgetHarness (registerFn, nodeType, config = {}, opts = {}) {
             },
             state: {
                 get: (id) => stateStore.get(id),
+                getProperty: (id, key) => (stateStore.get(id) || {})[key],
                 set: (_base, node, _msg, key, value) => {
                     const id = (node && node.id) ? node.id : nodeId
                     const prev = stateStore.get(id) || {}

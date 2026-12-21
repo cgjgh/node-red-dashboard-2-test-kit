@@ -84,6 +84,9 @@ describe('test-kit ./server harness', () => {
 
         const h2 = h1.redeploy({ start: 0 })
         assert.equal(h2.node.initialCount, 42)
+        h2.base.stores.state.set(h2.base, h2.node, {}, 'label', 'Updated')
+        assert.equal(h2.base.stores.state.getProperty('ctr-1', 'label'), 'Updated')
+        assert.equal(h2.base.stores.state.getProperty('ctr-1', 'missing'), undefined)
         h2.close()
     })
 })
