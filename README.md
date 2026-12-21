@@ -4,85 +4,71 @@ Reusable development and testing toolkit for **FlowFuse Dashboard 2.0** (`@flowf
 
 Zero required runtime dependencies—install only the optional peers needed for the testing tiers you use.
 
-## Install
+```mermaid
+flowchart TB
+    subgraph Fast["Fast Tier (Vitest / node:test, <2s)"]
+        S["./server (mock RED + D2)"]
+        B["./bundle (UMD + zero-CDN)"]
+        V["./vue (mountD2Widget + happy-dom)"]
+    end
+
+    subgraph Dev["Interactive UI Dev (npx d2-workbench)"]
+        WB["Vite HMR + 5 Themes + #app-bar-actions"]
+    end
+
+    subgraph E2E["Live E2E Tier (Playwright + d2-dev)"]
+        PW["./playwright (multi-client + offline)"]
+        RN["./runner (local temp userDir or --docker)"]
+        PW --> RN
+    end
+```
+
+## Quick Install
 
 ```bash
-# Local sibling dev link
-npm install -D file:../node-red-dashboard-2-test-kit
-
-# Or from GitHub
+# From GitHub
 npm install -D github:cgjgh/node-red-dashboard-2-test-kit#main
+
+# Or local sibling folder
+npm install -D file:../node-red-dashboard-2-test-kit
 ```
 
 Optional peer tiers:
-- **Fast Vue component tests (`./vue`):** `npm install -D vitest @vue/test-utils happy-dom`
+- **Fast Vue component tests (`./vue`):** `npm install -D vitest@^2.1.8 @vue/test-utils happy-dom` *(use `vitest@^3` for Vite 6)*
 - **Live local Node-RED (`d2-dev` / `./runner`):** `npm install -D node-red @flowfuse/node-red-dashboard`
 - **E2E tests (`./playwright`):** `npm install -D @playwright/test`
 
 ## Subpath Exports
 
-### 1. Server Node Harness (`./server`)
-Runner-agnostic mock of `RED`, `ui-group`, `base.stores.data`, `base.stores.state`, `base.emit`, and all `evts` hooks (`onInput`, `onAction`, `onChange`, `beforeSend`, `onSocket`).
+| Export | Dependencies | Purpose |
+| :--- | :--- | :--- |
+| `./server` | None | `createWidgetHarness` — runner-agnostic Node-RED + Dashboard 2.0 mock harness |
+| `./bundle` | None | `assertValidD2Package` / `inspectD2Package` — manifest, UMD, zero-CDN, and examples checks |
+| `./vue` | Vitest / Vue Test Utils / happy-dom *(optional)* | `createD2VitestConfig`, `mountD2Widget`, `createMockSocket`, `createMockDataTracker` |
+| `./runner` | Node-RED / Dashboard 2.0 *(local)* or Docker | `startLiveDashboard` (`local` or `docker`), `prepareLocalUserDir`, `buildDockerRunArgs` |
+| `./playwright` | `@playwright/test` *(optional)* | `createD2PlaywrightTest`, `openTwoClients`, `assertZeroExternalRequests`, `testOfflineReconnect` |
 
-```js
-const { createWidgetHarness } = require('@cgjgh/node-red-dashboard-2-test-kit/server')
-const registerNode = require('../nodes/ui-my-widget.js')
-
-const h = createWidgetHarness(registerNode, 'ui-my-widget', { stateScope: 'client' })
-const alice = h.connectClient({ id: 'sock-A', user: { username: 'alice' } })
-alice.action({ intent: 'user', preset: '1h' })
-h.input({ ui_update: { label: 'Plant 1' } })
-const h2 = h.redeploy() // preserves datastore
-h2.close()
-```
-
-### 2. Package & UMD Bundle Verifier (`./bundle`)
-```js
-const { assertValidD2Package } = require('@cgjgh/node-red-dashboard-2-test-kit/bundle')
-assertValidD2Package(path.resolve(__dirname, '..'))
-```
-
-Verifies `node-red.nodes`, `node-red-dashboard-2.widgets`, built `resources/*.umd.js` exports, externalized `vue`, zero external CDN URLs, and valid `examples/*.json` flow arrays.
-
-### 3. Vitest Vue SFC Helper (`./vue`)
-`vitest.config.mjs`:
-```js
-import { createD2VitestConfig } from '@cgjgh/node-red-dashboard-2-test-kit/vue'
-export default await createD2VitestConfig({ cwd: process.cwd() })
-```
-
-Component test:
-```js
-import { mountD2Widget } from '@cgjgh/node-red-dashboard-2-test-kit/vue'
-import MyWidget from '../ui/components/MyWidget.vue'
-
-const h = mountD2Widget(MyWidget, { id: 'w-1', props: { label: 'Demo' }, headerTarget: true })
-h.pushUiUpdate({ label: 'Updated' })
-h.setEnabled(false)
-h.socket.triggerDisconnect()
-h.unmount()
-```
-
-### 4. Dual-Backend Live Runner (`./runner` & `d2-dev`)
-```bash
-npx d2-dev                     # Isolated local Node-RED temp userDir
-npx d2-dev --docker            # Ephemeral nodered/node-red container with cached volume
-```
-
-### 5. Playwright E2E Fixtures (`./playwright`)
-```js
-const { createD2PlaywrightTest, openTwoClients, assertZeroExternalRequests, testOfflineReconnect } =
-    require('@cgjgh/node-red-dashboard-2-test-kit/playwright')
-```
-
-## Live Component Workbench (`d2-workbench`)
+## CLI Tools
 
 ```bash
-npx d2-workbench               # Auto-loads ui/index.js with Vite HMR
-npx d2-workbench --widget ui-other
+npx d2-workbench                 # Vite HMR 5-theme UI sandbox
+npx d2-workbench --widget other  # Multi-widget package selection
+npx d2-dev                       # Isolated local Node-RED temp userDir
+npx d2-dev --docker              # Ephemeral nodered/node-red container with cached volume
 ```
 
-Provides all 5 FlowFuse Dashboard 2.0 theme presets (**Light, Dark, Dracula, Nord, Sepia**), a real `#app-bar-actions` teleport target, viewport toggles (Desktop / 768px / 375px), `overflow: hidden` group clipping toggle, live JSON props editor, message injector, and socket event log.
+## Documentation
+
+- [Getting Started](docs/getting-started.md) — 5-minute adoption checklist, templates, and GitHub Actions CI workflow
+- [API Reference](docs/api-reference.md) — complete signatures and options for all 5 subpath exports
+- [Workbench & Live Runners](docs/workbench-and-runners.md) — CLI flags, themes, Docker vs. local backends, and troubleshooting
+- [Changelog](CHANGELOG.md) — release history
+
+## Self-Tests
+
+```bash
+npm test
+```
 
 ## License
 
