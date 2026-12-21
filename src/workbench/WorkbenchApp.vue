@@ -254,6 +254,26 @@ export default {
             return { maxWidth: vp ? vp.width : '100%' }
         }
     },
+    watch: {
+        themeCssVars: {
+            immediate: true,
+            handler (vars) {
+                if (typeof document === 'undefined' || !document.documentElement) return
+                const rootStyle = document.documentElement.style
+                for (const [k, v] of Object.entries(vars || {})) {
+                    rootStyle.setProperty(k, v)
+                }
+            }
+        }
+    },
+    beforeUnmount () {
+        if (typeof document === 'undefined' || !document.documentElement) return
+        const rootStyle = document.documentElement.style
+        const keys = new Set(Object.values(THEMES).flatMap((t) => Object.keys(t)))
+        for (const k of keys) {
+            rootStyle.removeProperty(k)
+        }
+    },
     methods: {
         registerTracker (_id, onInput, onLoad, onDynamicProperties, onSync) {
             this.trackerHooks = { onInput, onLoad, onDynamicProperties, onSync }
