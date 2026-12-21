@@ -1,6 +1,6 @@
 {
   "name": "@cgjgh/node-red-dashboard-2-test-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reusable server harness, bundle verifier, Vitest Vue helper, 5-theme Vite workbench, and Playwright/Node-RED E2E runner for FlowFuse Dashboard 2.0 third-party widgets",
   "license": "Apache-2.0",
   "author": "cgjgh",
@@ -48,14 +48,32 @@
     "vue": ">=3.3.0"
   },
   "peerDependenciesMeta": {
-    "@flowfuse/node-red-dashboard": { "optional": true },
-    "@playwright/test": { "optional": true },
-    "@vitejs/plugin-vue": { "optional": true },
-    "@vue/test-utils": { "optional": true },
-    "happy-dom": { "optional": true },
-    "node-red": { "optional": true },
-    "vite": { "optional": true },
-    "vitest": { "optional": true },
-    "vue": { "optional": true }
+    "@flowfuse/node-red-dashboard": {
+      "optional": true
+    },
+    "@playwright/test": {
+      "optional": true
+    },
+    "@vitejs/plugin-vue": {
+      "optional": true
+    },
+    "@vue/test-utils": {
+      "optional": true
+    },
+    "happy-dom": {
+      "optional": true
+    },
+    "node-red": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   }
 }
